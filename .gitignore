@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.so
+*.c
+.venv/
+datasets/*
+!datasets/README.md
+pretrained/
+logs/
+results/
+*.log
+*.pth
+.ipynb_checkpoints/

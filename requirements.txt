@@ -1,0 +1,13 @@
+# torch, torchvision: cài theo CUDA của server (xem scripts/00_setup_env.sh)
+yacs
+termcolor
+tabulate
+cython
+scipy
+scikit-learn
+matplotlib
+tensorboard
+gdown
+faiss-cpu
+numpy
+Pillow

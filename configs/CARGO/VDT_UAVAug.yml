@@ -1,0 +1,18 @@
+# VDT + tăng cường mô phỏng góc nhìn UAV (chỉ áp dụng cho ảnh mặt đất)
+_BASE_: VDT.yml
+
+INPUT:
+  UAV_AUG:
+    ENABLED: True
+    PROB: 0.5
+    PERSPECTIVE: True
+    PERSP_PROB: 1.0
+    PERSP_STRENGTH: 0.3
+    DOWNSCALE: True
+    DOWN_PROB: 0.5
+    DOWN_RANGE: [0.25, 0.5]
+    BLUR: True
+    BLUR_PROB: 0.5
+    BLUR_SIGMA: [0.5, 1.5]
+
+OUTPUT_DIR: logs/CARGO/VDT_UAVAug
