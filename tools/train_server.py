@@ -54,8 +54,12 @@ class SaveLastHook(HookBase):
         t = self.trainer
         t.checkpointer.save("model_last", epoch=t.epoch)
         with open(os.path.join(t.cfg.OUTPUT_DIR, "progress.json"), "w") as f:
-            json.dump({"epoch_done": t.epoch + 1, "max_epoch": t.max_epoch,
-                       "time": time.strftime("%Y-%m-%d %H:%M:%S")}, f)
+            info = {"epoch_done": t.epoch + 1, "max_epoch": t.max_epoch,
+                    "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+            if torch.cuda.is_available():
+                # bộ nhớ GPU tối đa của job này, để ước lượng số job chạy song song trên 1 GPU
+                info["max_gpu_mem_gb"] = round(torch.cuda.max_memory_reserved() / 1024 ** 3, 2)
+            json.dump(info, f)
 
 
 class TimeBudgetHook(HookBase):

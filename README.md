@@ -56,6 +56,10 @@ Khi giảm batch nên giảm LR tuyến tính (ví dụ batch 64 → `BASE_LR=0.
 
 README gốc của VDT: [docs/README_VDT_goc.md](docs/README_VDT_goc.md).
 
+## Chạy thử trên Colab
+
+Mở `colab/smoke_test_colab.ipynb` trên Colab (File → Open notebook → GitHub, bật *Include private repos*), làm theo phần chuẩn bị ở đầu notebook rồi *Run all*. Tùy chọn: `SMOKE_JOBS="baseline"` chỉ chạy baseline, `SKIP_RR=1` bỏ re-ranking nếu GPU thiếu bộ nhớ.
+
 ## Kiểm thử không cần GPU
 
 ```bash

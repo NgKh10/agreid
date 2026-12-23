@@ -73,7 +73,8 @@ train_eval() {
 evaluate() {
   local name="$1" cfg="$2" w="$3"; shift 3
   local out="$LOG_ROOT/$name"
-  for rr in False True; do
+  local modes="False True"; [ -n "${SKIP_RR:-}" ] && modes="False"   # SKIP_RR=1: bỏ re-ranking (GPU nhỏ)
+  for rr in $modes; do
     local tag=noRR; [ "$rr" = True ] && tag=RR
     $PY tools/train_server.py --config-file "$cfg" --eval-only \
         --result-name "eval_${tag}.json" \
