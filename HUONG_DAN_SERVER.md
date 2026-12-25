@@ -5,7 +5,7 @@ Chỉ cần copy từng khối lệnh, theo đúng thứ tự.
 ## 1. Cài đặt (làm 1 lần)
 
 ```bash
-git clone -b so-sanh-vdt-visa-gsalign https://github.com/NgKh10/agreid.git && cd agreid
+git clone -b compare https://github.com/NgKh10/agreid.git && cd agreid
 bash scripts/00_setup_env.sh        # thư viện + ViT-B/16
 bash scripts/01_download_data.sh    # CARGO; nếu đã có sẵn: export CARGO_DIR=/duong/dan/CARGO
 bash scripts/03_setup_external.sh   # mã chính thức của ViSA và GSAlign
