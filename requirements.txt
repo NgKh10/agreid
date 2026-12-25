@@ -11,3 +11,5 @@ gdown
 faiss-cpu
 numpy
 Pillow
+mat4py
+kiwisolver

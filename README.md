@@ -25,6 +25,10 @@ GPUS="0 1" JOBS_PER_GPU=2 nohup bash scripts/run_all.sh > run_all.log 2>&1 &
 Bộ nhớ mỗi job VDT (batch 128, AMP) ước tính khoảng 20–25 GB VRAM (chưa đo trên GPU thật, hãy xem `nvidia-smi` lúc chạy smoke test); nếu đúng thì GPU 80 GB có thể đặt `JOBS_PER_GPU=3`.
 Job bị dừng giữa chừng sẽ tự chạy tiếp từ epoch gần nhất khi gọi lại script (`--resume`, lưu `model_last.pth` mỗi epoch).
 
+## So sánh VDT, ViSA, GSAlign
+
+Xem [HUONG_DAN_SERVER.md](HUONG_DAN_SERVER.md): `03_setup_external.sh` → `04_smoke_compare.sh` → `40_compare.sh`, chấm chung một cách bằng `tools/eval_common.py`.
+
 ## Danh sách thí nghiệm
 
 | Script | Job | Nội dung |

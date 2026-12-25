@@ -98,7 +98,7 @@ run_jobs() {
   for spec in "${JOB_SPECS[@]}"; do
     eval "set -- $spec"
     local gpu="${GPUS[$(( i % ${#GPUS[@]} ))]}"
-    ( export CUDA_VISIBLE_DEVICES="$gpu"; train_eval "$@" ) &
+    ( export CUDA_VISIBLE_DEVICES="$gpu"; "${JOB_FN:-train_eval}" "$@" ) &
     pids+=($!); names+=("$1")
     echo "  -> khoi dong $1 tren GPU $gpu (PID $!) | log: $LOG_ROOT/$1/train.log"
     i=$(( i + 1 ))

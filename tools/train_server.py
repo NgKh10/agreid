@@ -12,6 +12,8 @@ Khác với tools/train_net.py gốc:
      dùng khi chạy trên Colab/Kaggle có giới hạn giờ. Mặc định 0 = không giới hạn.
   4. --eval-only ghi kết quả các giao thức (ALL, G<->G, A<->A, A<->G) ra file
      JSON (--result-name) trong OUTPUT_DIR, để tools/collect_results.py gom bảng.
+  5. --no-eval: chỉ huấn luyện và lưu model_last.pth, không chấm điểm trong lúc train
+     (dùng khi so sánh nhiều mô hình; điểm do tools/eval_common.py chấm chung).
 """
 
 import json
@@ -20,23 +22,11 @@ import os
 import sys
 import time
 
-sys.path.append('.')
-
 import torch
 
-# PyTorch >= 2.6 mặc định torch.load(weights_only=True) -> checkpoint fast-reid
-# (có state của scheduler) có thể không nạp được. Trả về hành vi cũ.
-_orig_torch_load = torch.load
-
-
-def _torch_load_compat(*args, **kwargs):
-    kwargs.setdefault('weights_only', False)
-    return _orig_torch_load(*args, **kwargs)
-
-
-torch.load = _torch_load_compat
-
+import repo_env  # chọn VDT / ViSA / GSAlign theo FASTREID_ROOT, đặt seed; phải đứng trước fastreid
 from fastreid.config import get_cfg
+from fastreid.engine import hooks
 from fastreid.engine import DefaultTrainer, default_argument_parser, default_setup, launch
 from fastreid.engine.train_loop import HookBase
 from fastreid.solver import build_optimizer
@@ -88,6 +78,7 @@ class TimeBudgetHook(HookBase):
 
 class FixedVDTTrainer(DefaultTrainer):
     time_budget_hours = 0.0
+    no_eval = False
 
     @classmethod
     def build_optimizer(cls, cfg, model):
@@ -95,6 +86,8 @@ class FixedVDTTrainer(DefaultTrainer):
 
     def build_hooks(self):
         ret = super().build_hooks()
+        if self.no_eval:
+            ret = [h for h in ret if not isinstance(h, (hooks.EvalHook, hooks.PeriodicCheckpointer))]
         ret.append(SaveLastHook())
         if self.time_budget_hours > 0:
             ret.append(TimeBudgetHook(self.time_budget_hours))
@@ -141,11 +134,14 @@ def main(args):
         return res
 
     FixedVDTTrainer.time_budget_hours = args.time_budget_hours
+    FixedVDTTrainer.no_eval = args.no_eval
     trainer = FixedVDTTrainer(cfg)
     trainer.resume_or_load(resume=args.resume)
     if trainer.start_epoch >= trainer.max_epoch:
         print(f"Đã huấn luyện đủ {trainer.max_epoch} epoch, không cần chạy tiếp.")
         return None
+    if args.no_eval:
+        trainer._last_eval_results = {}  # fast-reid đòi có kết quả chấm điểm khi train xong
     try:
         return trainer.train()
     except TimeBudgetReached:
@@ -158,6 +154,7 @@ if __name__ == "__main__":
     parser.add_argument("--time-budget-hours", type=float, default=0.0,
                         help="0 = không giới hạn")
     parser.add_argument("--result-name", default="eval_results.json")
+    parser.add_argument("--no-eval", action="store_true", help="không chấm điểm khi huấn luyện")
     args = parser.parse_args()
     print("Command Line Args:", args)
     launch(main, args.num_gpus, num_machines=args.num_machines,
