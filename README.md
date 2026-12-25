@@ -1,4 +1,4 @@
-# AG-ReID: tái định danh người trên không – mặt đất (đề tài NCKH 26.V4.19)
+# AG-ReID: tái định danh người trên không – mặt đất
 
 Mã nguồn thí nghiệm của đề tài *"Nghiên cứu tái định danh đối tượng xuyên góc nhìn trên không – mặt đất"*.
 Mô hình cơ sở là **VDT** (View-decoupled Transformer, CVPR 2024, [LinlyAC/VDT-AGPReID](https://github.com/LinlyAC/VDT-AGPReID), nền fast-reid),
